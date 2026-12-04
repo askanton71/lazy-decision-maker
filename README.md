@@ -27,7 +27,7 @@ errors exit with a nonzero status.
 | local | None |
 | openai | OPENAI_API_KEY |
 | anthropic | ANTHROPIC_API_KEY |
-| openrouter | OPENROUTER_API_KEY |
+| openrouter (synthetic tests only) | OPENROUTER_API_KEY |
 
 Only explicitly selected files become model input. With a hosted provider,
 the selected documents or the generated project profile and task are sent to
@@ -35,6 +35,23 @@ that provider. Choose inputs suitable for sharing with the configured provider.
 Review the generated project profile before reuse and regenerate it when the
 system changes. Treat the verdict as advisory and use the mitigations to write
 security acceptance criteria.
+
+### OpenRouter is for synthetic tests only
+
+OpenRouter receives the submitted content and can route it to different
+third-party model providers, including fallback providers. Providers may have
+different logging and retention policies. Sending actual tasks, internal
+architecture, customer data, or project profiles through this route can expose
+confidential information. For actual project reviews, use a local model or a
+direct provider approved by your organization for that data.
+[OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection)
+[OpenRouter data collection](https://openrouter.ai/docs/guides/privacy/data-collection)
+
+For each OpenRouter command, put `--allow-openrouter-test-data` before
+`profile` or `review` to confirm that every input is synthetic. The CLI
+requires this confirmation before reading inputs or sending an API request.
+The flag records your confirmation for that run. It cannot verify the origin
+of the input.
 
 ## Project direction
 

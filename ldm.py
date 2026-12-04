@@ -120,6 +120,11 @@ def main():
     parser = argparse.ArgumentParser(description="Review proposed changes for security risks")
     parser.add_argument("--provider", choices=PROVIDERS, default="local")
     parser.add_argument("--model", required=True)
+    parser.add_argument(
+        "--allow-openrouter-test-data",
+        action="store_true",
+        help="Confirm that all OpenRouter inputs are synthetic test data",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     profile = commands.add_parser("profile", help="Summarize explicitly selected project documents")
     profile.add_argument("documents", nargs="+", type=Path)
@@ -127,6 +132,16 @@ def main():
     review.add_argument("--profile", required=True, type=Path)
     review.add_argument("task", help="Task text file or - for stdin")
     args = parser.parse_args()
+
+    if args.provider == "openrouter":
+        warning = (
+            "OpenRouter is for synthetic tests only. It can forward your inputs to "
+            "third-party model providers whose logging and retention policies vary. "
+            "Use synthetic documents, profiles, and tasks for every input."
+        )
+        if not args.allow_openrouter_test_data:
+            parser.error(f"{warning} Confirm with --allow-openrouter-test-data.")
+        print(f"ldm: {warning}", file=sys.stderr)
 
     try:
         if args.command == "profile":
