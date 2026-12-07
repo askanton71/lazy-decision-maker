@@ -14,7 +14,7 @@ PROJECT = """query ProjectSnapshot($id: String!, $after: String) {
   project(id: $id) {
     id name description content
     issues(first: 25, after: $after) {
-      nodes { id identifier title description state { name } }
+      nodes { id identifier title description state { name type } }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -23,7 +23,7 @@ PROJECT = """query ProjectSnapshot($id: String!, $after: String) {
 COMMENTS = """query IssueComments($id: String!, $after: String) {
   issue(id: $id) {
     comments(first: 50, after: $after) {
-      nodes { body createdAt }
+      nodes { id body createdAt }
       pageInfo { hasNextPage endCursor }
     }
   }

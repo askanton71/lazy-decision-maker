@@ -73,9 +73,25 @@ of project material for profiling if the snapshot exceeds the CLI input limit.
 Keep exported workspace data and credentials out of Git.
 [Linear API key permissions](https://linear.app/docs/api-and-webhooks)
 
+### Review one Linear issue
+
+The pilot uses local Ollama to assess the issue against the project overview
+and completed work. Start with a preview. Add `--publish` to post the review
+to that issue using a team-scoped key with **Read** and **Create comments**.
+
+```powershell
+python linear_review.py --project-id PROJECT_UUID --issue ISSUE_ID --model MODEL
+python linear_review.py --project-id PROJECT_UUID --issue ISSUE_ID --model MODEL --publish
+```
+
+The comment has a stable ID for the issue. An already published review is
+skipped, so repeated runs do not create a second review or replace the first.
+The comment is posted under the API key owner's Linear account.
+
 ## Project direction
 
-The CLI covers project profiling, on-demand review and read-only Linear export.
+The CLI covers project profiling, on-demand review, Linear export and manual
+publication of a review to a Linear issue.
 The next milestone is to accept signed task-created events, queue reviews, and
 post the result back to Linear. Planned connectors include Jira and Slack.
 The same review flow should work across connectors, with project context and
