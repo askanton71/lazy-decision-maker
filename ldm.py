@@ -66,6 +66,8 @@ def complete(provider, model, instructions, evidence):
         payload.update(system=instructions, max_tokens=4096)
     else:
         messages.insert(0, {"role": "system", "content": instructions})
+        if provider == "local":
+            payload.update(response_format={"type": "json_object"}, reasoning_effort="none")
 
     request = Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
     try:
