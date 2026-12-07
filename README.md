@@ -53,10 +53,30 @@ requires this confirmation before reading inputs or sending an API request.
 The flag records your confirmation for that run. It cannot verify the origin
 of the input.
 
+## Linear pilot
+
+Use a Linear personal API key with only **Read** permission, scoped to the
+pilot team. Load the key from a local secret store into the `LINEAR_API_KEY`
+environment variable. Find the project UUID using Linear's **Copy model UUID**
+command on the project page.
+
+```powershell
+python linear_snapshot.py --project-id PROJECT_UUID |
+    Set-Content -Encoding utf8 linear-snapshot.local.json
+python ldm.py --provider local --model MODEL profile linear-snapshot.local.json
+```
+
+The export reads the selected project's description, issues, statuses and
+comments. It writes JSON to standard output and makes no changes in Linear.
+The export command itself makes requests only to Linear. Use a smaller set
+of project material for profiling if the snapshot exceeds the CLI input limit.
+Keep exported workspace data and credentials out of Git.
+[Linear API key permissions](https://linear.app/docs/api-and-webhooks)
+
 ## Project direction
 
-The CLI covers project profiling and on-demand review. The next milestone is a
-Linear connector that accepts signed task-created events, queues reviews, and
-posts the result back to the issue. Planned connectors include Jira and Slack.
+The CLI covers project profiling, on-demand review and read-only Linear export.
+The next milestone is to accept signed task-created events, queue reviews, and
+post the result back to Linear. Planned connectors include Jira and Slack.
 The same review flow should work across connectors, with project context and
 model configuration scoped to each workspace.
